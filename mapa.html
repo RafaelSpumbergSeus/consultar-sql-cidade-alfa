@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2d91082c4512ee5d8d63f461e779e533 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_2d91082c4512ee5d8d63f461e779e533" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2d91082c4512ee5d8d63f461e779e533 = L.map(
+                "map_2d91082c4512ee5d8d63f461e779e533",
+                {
+                    center: [-23.563508, -46.652847],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c0966e9893f70f92788f0eaf4f878cd5 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c0966e9893f70f92788f0eaf4f878cd5.addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var marker_f3a94d8a65b6901b909b91789d04f745 = L.marker(
+                [-23.563508, -46.652847],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_a52efa9d47b1144c13abd475ee721c1f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_45314848ed9363a21320dcab7e0ef09d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f7f5e8af43628b18d6205740882c48c = $(`<div id="html_3f7f5e8af43628b18d6205740882c48c" style="width: 100.0%; height: 100.0%;"><b>FIAP Paulista</b><br>Av. Paulista, 1106<br>Sao Paulo - SP</div>`)[0];
+                popup_45314848ed9363a21320dcab7e0ef09d.setContent(html_3f7f5e8af43628b18d6205740882c48c);
+            
+        
+
+        marker_f3a94d8a65b6901b909b91789d04f745.bindPopup(popup_45314848ed9363a21320dcab7e0ef09d)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_f3a94d8a65b6901b909b91789d04f745.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f3a94d8a65b6901b909b91789d04f745.setIcon(icon_a52efa9d47b1144c13abd475ee721c1f);
+            
+    
+            var marker_dc05553240d9d0f79b1cca0ea726ef28 = L.marker(
+                [-23.541, -46.629],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_3df2a2a4c11e4825b9548be7763eaf1b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_02787a5d93b869380c20c3942b79589d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c82cee9edbf3d6601565a6c157983869 = $(`<div id="html_c82cee9edbf3d6601565a6c157983869" style="width: 100.0%; height: 100.0%;"><b>Centro</b><br>Ranking: 1<br>Nota media: 9.16<br>Avaliacoes: 45<br>Pontos turisticos: 1</div>`)[0];
+                popup_02787a5d93b869380c20c3942b79589d.setContent(html_c82cee9edbf3d6601565a6c157983869);
+            
+        
+
+        marker_dc05553240d9d0f79b1cca0ea726ef28.bindPopup(popup_02787a5d93b869380c20c3942b79589d)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_dc05553240d9d0f79b1cca0ea726ef28.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_dc05553240d9d0f79b1cca0ea726ef28.setIcon(icon_3df2a2a4c11e4825b9548be7763eaf1b);
+            
+    
+            var marker_5abdeb01e2f911025fad080996cc423c = L.marker(
+                [-23.3124, -46.413],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_6420480b625db94af69d4b9885bd0d64 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c557a21e0d0dad58a9ea938d5178334c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5411c29762ea323b7cfef4cc1332ae27 = $(`<div id="html_5411c29762ea323b7cfef4cc1332ae27" style="width: 100.0%; height: 100.0%;"><b>Lapa</b><br>Ranking: 2<br>Nota media: 9.04<br>Avaliacoes: 133<br>Pontos turisticos: 1</div>`)[0];
+                popup_c557a21e0d0dad58a9ea938d5178334c.setContent(html_5411c29762ea323b7cfef4cc1332ae27);
+            
+        
+
+        marker_5abdeb01e2f911025fad080996cc423c.bindPopup(popup_c557a21e0d0dad58a9ea938d5178334c)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5abdeb01e2f911025fad080996cc423c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5abdeb01e2f911025fad080996cc423c.setIcon(icon_6420480b625db94af69d4b9885bd0d64);
+            
+    
+            var marker_e806ebe7c34933a8d0d56aeb72c65483 = L.marker(
+                [-23.61, -46.7],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_384274997a36ee6f6cf43ba313aa6079 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f82700b8839bb776f08b94f56a572f02 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a81bb33aba6b6957f2a53505ee9719e1 = $(`<div id="html_a81bb33aba6b6957f2a53505ee9719e1" style="width: 100.0%; height: 100.0%;"><b>Brooklin</b><br>Ranking: 3<br>Nota media: 9.02<br>Avaliacoes: 60<br>Pontos turisticos: 1</div>`)[0];
+                popup_f82700b8839bb776f08b94f56a572f02.setContent(html_a81bb33aba6b6957f2a53505ee9719e1);
+            
+        
+
+        marker_e806ebe7c34933a8d0d56aeb72c65483.bindPopup(popup_f82700b8839bb776f08b94f56a572f02)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_e806ebe7c34933a8d0d56aeb72c65483.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e806ebe7c34933a8d0d56aeb72c65483.setIcon(icon_384274997a36ee6f6cf43ba313aa6079);
+            
+    
+            var marker_c22fcf973049ad3ff3119278066434bf = L.marker(
+                [-23.507, -46.637],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_56d8c4f2a852ea34150d1f7cc0eb599b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_58471e1c9eb4f10ad91252d51ebf1e0d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ae4a60d464fd138ab8e74e9976f5e261 = $(`<div id="html_ae4a60d464fd138ab8e74e9976f5e261" style="width: 100.0%; height: 100.0%;"><b>Santana</b><br>Ranking: 4<br>Nota media: 8.99<br>Avaliacoes: 90<br>Pontos turisticos: 1</div>`)[0];
+                popup_58471e1c9eb4f10ad91252d51ebf1e0d.setContent(html_ae4a60d464fd138ab8e74e9976f5e261);
+            
+        
+
+        marker_c22fcf973049ad3ff3119278066434bf.bindPopup(popup_58471e1c9eb4f10ad91252d51ebf1e0d)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_c22fcf973049ad3ff3119278066434bf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c22fcf973049ad3ff3119278066434bf.setIcon(icon_56d8c4f2a852ea34150d1f7cc0eb599b);
+            
+    
+            var marker_c3e08fc548747b46e8f764729ace5704 = L.marker(
+                [-23.3347, -46.3915],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_d7e1a68e984e6ccac667035d92004298 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f878116039682c5fa0151a71a493cb7b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_228cba576c6588468f776eb8edaf69cf = $(`<div id="html_228cba576c6588468f776eb8edaf69cf" style="width: 100.0%; height: 100.0%;"><b>Cerqueira Cesar</b><br>Ranking: 5<br>Nota media: 8.98<br>Avaliacoes: 101<br>Pontos turisticos: 1</div>`)[0];
+                popup_f878116039682c5fa0151a71a493cb7b.setContent(html_228cba576c6588468f776eb8edaf69cf);
+            
+        
+
+        marker_c3e08fc548747b46e8f764729ace5704.bindPopup(popup_f878116039682c5fa0151a71a493cb7b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_c3e08fc548747b46e8f764729ace5704.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c3e08fc548747b46e8f764729ace5704.setIcon(icon_d7e1a68e984e6ccac667035d92004298);
+            
+    
+            var marker_24d279790c466de916e7dcddd7dc0e0d = L.marker(
+                [-23.587416, -46.657634],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_0c9c5901da57e7a292ab7678dc2fd5df = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8d6b588df3e2ff0ef31966eb8d830dba = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f5dcb89ad8b0875f1bcb9fba355c7e91 = $(`<div id="html_f5dcb89ad8b0875f1bcb9fba355c7e91" style="width: 100.0%; height: 100.0%;"><b>Vila Mariana</b><br>Ranking: 6<br>Nota media: 8.96<br>Avaliacoes: 2892<br>Pontos turisticos: 1</div>`)[0];
+                popup_8d6b588df3e2ff0ef31966eb8d830dba.setContent(html_f5dcb89ad8b0875f1bcb9fba355c7e91);
+            
+        
+
+        marker_24d279790c466de916e7dcddd7dc0e0d.bindPopup(popup_8d6b588df3e2ff0ef31966eb8d830dba)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_24d279790c466de916e7dcddd7dc0e0d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_24d279790c466de916e7dcddd7dc0e0d.setIcon(icon_0c9c5901da57e7a292ab7678dc2fd5df);
+            
+    
+            var marker_cd377fe9385a8aeea7943d2047559156 = L.marker(
+                [-23.55, -46.633],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_0b3cec6dddc3c5ebd203dc5b1f4e7f45 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b4ae952c88bcced1cdbd45ac8072e56d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6300354fc67d476a0211c5114af2b4d5 = $(`<div id="html_6300354fc67d476a0211c5114af2b4d5" style="width: 100.0%; height: 100.0%;"><b>Se</b><br>Ranking: 7<br>Nota media: 8.96<br>Avaliacoes: 81<br>Pontos turisticos: 1</div>`)[0];
+                popup_b4ae952c88bcced1cdbd45ac8072e56d.setContent(html_6300354fc67d476a0211c5114af2b4d5);
+            
+        
+
+        marker_cd377fe9385a8aeea7943d2047559156.bindPopup(popup_b4ae952c88bcced1cdbd45ac8072e56d)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_cd377fe9385a8aeea7943d2047559156.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cd377fe9385a8aeea7943d2047559156.setIcon(icon_0b3cec6dddc3c5ebd203dc5b1f4e7f45);
+            
+    
+            var marker_ace176ce35ba065bb8684a27130551f4 = L.marker(
+                [-23.56, -46.6],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_12d06d675f6d6bbb8dcd2237e6e898d7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_899e3ba03861dc95c4abae0d440d7867 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d32f56d9ad006e67c2653dbffd0620be = $(`<div id="html_d32f56d9ad006e67c2653dbffd0620be" style="width: 100.0%; height: 100.0%;"><b>Mooca</b><br>Ranking: 8<br>Nota media: 8.89<br>Avaliacoes: 110<br>Pontos turisticos: 1</div>`)[0];
+                popup_899e3ba03861dc95c4abae0d440d7867.setContent(html_d32f56d9ad006e67c2653dbffd0620be);
+            
+        
+
+        marker_ace176ce35ba065bb8684a27130551f4.bindPopup(popup_899e3ba03861dc95c4abae0d440d7867)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_ace176ce35ba065bb8684a27130551f4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ace176ce35ba065bb8684a27130551f4.setIcon(icon_12d06d675f6d6bbb8dcd2237e6e898d7);
+            
+    
+            var marker_b32b0303658fc3e4e5658e8d4ba22a35 = L.marker(
+                [-23.5072, -46.70664],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_ce5ab49d943833602e5542463c43d770 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8bbfd058e59887a910f83e1de8513013 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_817e83f31cdec47545d585dd02600224 = $(`<div id="html_817e83f31cdec47545d585dd02600224" style="width: 100.0%; height: 100.0%;"><b>Pinheiros</b><br>Ranking: 9<br>Nota media: 8.77<br>Avaliacoes: 175<br>Pontos turisticos: 2</div>`)[0];
+                popup_8bbfd058e59887a910f83e1de8513013.setContent(html_817e83f31cdec47545d585dd02600224);
+            
+        
+
+        marker_b32b0303658fc3e4e5658e8d4ba22a35.bindPopup(popup_8bbfd058e59887a910f83e1de8513013)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_b32b0303658fc3e4e5658e8d4ba22a35.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b32b0303658fc3e4e5658e8d4ba22a35.setIcon(icon_ce5ab49d943833602e5542463c43d770);
+            
+    
+            var marker_5a8f420921793e5c1b276e19da22d334 = L.marker(
+                [-23.61, -46.665],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_e80cd429e214a7003c47d3eb000f2fb3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b075fba76f4eead54f6fd63f82aa0ef7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3a5135afc99384ed6c1dae343d024468 = $(`<div id="html_3a5135afc99384ed6c1dae343d024468" style="width: 100.0%; height: 100.0%;"><b>Moema</b><br>Ranking: 10<br>Nota media: 8.62<br>Avaliacoes: 124<br>Pontos turisticos: 1</div>`)[0];
+                popup_b075fba76f4eead54f6fd63f82aa0ef7.setContent(html_3a5135afc99384ed6c1dae343d024468);
+            
+        
+
+        marker_5a8f420921793e5c1b276e19da22d334.bindPopup(popup_b075fba76f4eead54f6fd63f82aa0ef7)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5a8f420921793e5c1b276e19da22d334.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5a8f420921793e5c1b276e19da22d334.setIcon(icon_e80cd429e214a7003c47d3eb000f2fb3);
+            
+    
+            var marker_59564a4d0760f1a1c803c505e0a78259 = L.marker(
+                [-23.623, -46.699],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_3bcff55fcc062e50a47611757244e959 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d8fe1a2dcb9f3ceb857caf71569e38e2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_340e95fe56409ace75aa1dccff8174cf = $(`<div id="html_340e95fe56409ace75aa1dccff8174cf" style="width: 100.0%; height: 100.0%;"><b>Morumbi</b><br>Ranking: 11<br>Nota media: 8.54<br>Avaliacoes: 97<br>Pontos turisticos: 1</div>`)[0];
+                popup_d8fe1a2dcb9f3ceb857caf71569e38e2.setContent(html_340e95fe56409ace75aa1dccff8174cf);
+            
+        
+
+        marker_59564a4d0760f1a1c803c505e0a78259.bindPopup(popup_d8fe1a2dcb9f3ceb857caf71569e38e2)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_59564a4d0760f1a1c803c505e0a78259.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_59564a4d0760f1a1c803c505e0a78259.setIcon(icon_3bcff55fcc062e50a47611757244e959);
+            
+    
+            var marker_225a0e18fe0a67cc8da1dea7d78bea34 = L.marker(
+                [-23.595, -46.689],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_0df9f5cda6fb32ef81c12c61d8f0638c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_500ee4bdfadfa83b234b17010bb4be28 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c56ea14344f2b2429f32969bc7c4c4ab = $(`<div id="html_c56ea14344f2b2429f32969bc7c4c4ab" style="width: 100.0%; height: 100.0%;"><b>Vila Olimpia</b><br>Ranking: 12<br>Nota media: 8.44<br>Avaliacoes: 61<br>Pontos turisticos: 1</div>`)[0];
+                popup_500ee4bdfadfa83b234b17010bb4be28.setContent(html_c56ea14344f2b2429f32969bc7c4c4ab);
+            
+        
+
+        marker_225a0e18fe0a67cc8da1dea7d78bea34.bindPopup(popup_500ee4bdfadfa83b234b17010bb4be28)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_225a0e18fe0a67cc8da1dea7d78bea34.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_225a0e18fe0a67cc8da1dea7d78bea34.setIcon(icon_0df9f5cda6fb32ef81c12c61d8f0638c);
+            
+    
+            var marker_f530cc3b706ac42219829cab4e38c4ed = L.marker(
+                [-23.559, -46.73],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_80f5eedb9b071228bde449bc35463bf3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f1062be6d9d0861484f3657d0665e354 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e45008d965f114bca0c5a002e2a2d2fe = $(`<div id="html_e45008d965f114bca0c5a002e2a2d2fe" style="width: 100.0%; height: 100.0%;"><b>Butanta</b><br>Ranking: 13<br>Nota media: 8.38<br>Avaliacoes: 48<br>Pontos turisticos: 1</div>`)[0];
+                popup_f1062be6d9d0861484f3657d0665e354.setContent(html_e45008d965f114bca0c5a002e2a2d2fe);
+            
+        
+
+        marker_f530cc3b706ac42219829cab4e38c4ed.bindPopup(popup_f1062be6d9d0861484f3657d0665e354)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_f530cc3b706ac42219829cab4e38c4ed.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f530cc3b706ac42219829cab4e38c4ed.setIcon(icon_80f5eedb9b071228bde449bc35463bf3);
+            
+    
+            var marker_5f203cf5293e3981b51f79f2877655a0 = L.marker(
+                [-23.4601561575, -46.477415863],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_59e3c08698c0458adcdcf9f66df0aa42 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3d77cd1537d02dc148c14e8f71346be4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fe4bd992b632a2d92194e1c37f31df00 = $(`<div id="html_fe4bd992b632a2d92194e1c37f31df00" style="width: 100.0%; height: 100.0%;"><b>Ipiranga</b><br>Ranking: 14<br>Nota media: 7.20<br>Avaliacoes: 146<br>Pontos turisticos: 2</div>`)[0];
+                popup_3d77cd1537d02dc148c14e8f71346be4.setContent(html_fe4bd992b632a2d92194e1c37f31df00);
+            
+        
+
+        marker_5f203cf5293e3981b51f79f2877655a0.bindPopup(popup_3d77cd1537d02dc148c14e8f71346be4)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5f203cf5293e3981b51f79f2877655a0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5f203cf5293e3981b51f79f2877655a0.setIcon(icon_59e3c08698c0458adcdcf9f66df0aa42);
+            
+    
+            var marker_3cfe66e2c59b1a77a682c9257429ba41 = L.marker(
+                [-23.553, -46.655],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_f7c20a5eee9c67dbe1c4deef7df7372f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cb3555a916be9587cf07bdacd0e8d4bd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1bedcae1e3cc94b97f244462a88847fe = $(`<div id="html_1bedcae1e3cc94b97f244462a88847fe" style="width: 100.0%; height: 100.0%;"><b>Consolacao</b><br>Ranking: 15<br>Nota media: 6.91<br>Avaliacoes: 112<br>Pontos turisticos: 1</div>`)[0];
+                popup_cb3555a916be9587cf07bdacd0e8d4bd.setContent(html_1bedcae1e3cc94b97f244462a88847fe);
+            
+        
+
+        marker_3cfe66e2c59b1a77a682c9257429ba41.bindPopup(popup_cb3555a916be9587cf07bdacd0e8d4bd)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_3cfe66e2c59b1a77a682c9257429ba41.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3cfe66e2c59b1a77a682c9257429ba41.setIcon(icon_f7c20a5eee9c67dbe1c4deef7df7372f);
+            
+    
+            var marker_e4238b12500adb6b687d4cbd950baad6 = L.marker(
+                [-23.555, -46.635],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_f330df5ccab1f5be6162868a36bf1dfd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_19e2de15ec039b3dc1105de4f5d7de2b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a1a5ff057d7c7fe4acc7792f9fc0495 = $(`<div id="html_8a1a5ff057d7c7fe4acc7792f9fc0495" style="width: 100.0%; height: 100.0%;"><b>Liberdade</b><br>Ranking: 16<br>Nota media: 6.89<br>Avaliacoes: 96<br>Pontos turisticos: 1</div>`)[0];
+                popup_19e2de15ec039b3dc1105de4f5d7de2b.setContent(html_8a1a5ff057d7c7fe4acc7792f9fc0495);
+            
+        
+
+        marker_e4238b12500adb6b687d4cbd950baad6.bindPopup(popup_19e2de15ec039b3dc1105de4f5d7de2b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_e4238b12500adb6b687d4cbd950baad6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e4238b12500adb6b687d4cbd950baad6.setIcon(icon_f330df5ccab1f5be6162868a36bf1dfd);
+            
+    
+            var marker_3e2ad72d8866d65a5f2ed83a2d2e9f48 = L.marker(
+                [-23.542, -46.61],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_c3573d5e994f57589a967d21dc28f704 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8fd1629d4c8475af2ff70d03e9087001 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a858f9b9469bd20c58ca00ad6a5852f4 = $(`<div id="html_a858f9b9469bd20c58ca00ad6a5852f4" style="width: 100.0%; height: 100.0%;"><b>Bras</b><br>Ranking: 17<br>Nota media: 6.69<br>Avaliacoes: 36<br>Pontos turisticos: 1</div>`)[0];
+                popup_8fd1629d4c8475af2ff70d03e9087001.setContent(html_a858f9b9469bd20c58ca00ad6a5852f4);
+            
+        
+
+        marker_3e2ad72d8866d65a5f2ed83a2d2e9f48.bindPopup(popup_8fd1629d4c8475af2ff70d03e9087001)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_3e2ad72d8866d65a5f2ed83a2d2e9f48.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3e2ad72d8866d65a5f2ed83a2d2e9f48.setIcon(icon_c3573d5e994f57589a967d21dc28f704);
+            
+    
+            var marker_5a0cf6d53a94ddb7db6c06758f0a0d74 = L.marker(
+                [-23.5629959523, -46.6564995157],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_8fc5e0f5f3c56d56808f4a646e37909b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6b7559c188ab607416f833ec540aa796 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b7cbf2d704e1e2a117512c68074e5e24 = $(`<div id="html_b7cbf2d704e1e2a117512c68074e5e24" style="width: 100.0%; height: 100.0%;"><b>Bela Vista</b><br>Ranking: 18<br>Nota media: 5.92<br>Avaliacoes: 3312<br>Pontos turisticos: 5</div>`)[0];
+                popup_6b7559c188ab607416f833ec540aa796.setContent(html_b7cbf2d704e1e2a117512c68074e5e24);
+            
+        
+
+        marker_5a0cf6d53a94ddb7db6c06758f0a0d74.bindPopup(popup_6b7559c188ab607416f833ec540aa796)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5a0cf6d53a94ddb7db6c06758f0a0d74.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5a0cf6d53a94ddb7db6c06758f0a0d74.setIcon(icon_8fc5e0f5f3c56d56808f4a646e37909b);
+            
+    
+            var marker_b46962b9eeeac52b6da82dbb66824118 = L.marker(
+                [-23.54, -46.575],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_0abad7eafba89f3300cd159deaceeb60 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c111f678304530a21c36d5b169bcfd6f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b196632fb210e23092d888010064e507 = $(`<div id="html_b196632fb210e23092d888010064e507" style="width: 100.0%; height: 100.0%;"><b>Tatuape</b><br>Ranking: 19<br>Nota media: 5.50<br>Avaliacoes: 119<br>Pontos turisticos: 1</div>`)[0];
+                popup_c111f678304530a21c36d5b169bcfd6f.setContent(html_b196632fb210e23092d888010064e507);
+            
+        
+
+        marker_b46962b9eeeac52b6da82dbb66824118.bindPopup(popup_c111f678304530a21c36d5b169bcfd6f)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_b46962b9eeeac52b6da82dbb66824118.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b46962b9eeeac52b6da82dbb66824118.setIcon(icon_0abad7eafba89f3300cd159deaceeb60);
+            
+    
+            var marker_7c544c3f95b7521fef85caf28baed940 = L.marker(
+                [-23.527, -46.678],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_a47168ea6bec6758bed5b15f6c0b01cf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5b95687683dea5ae4acd7db0187c03bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_138aefa939900f8ac829b9a8ef0e1d35 = $(`<div id="html_138aefa939900f8ac829b9a8ef0e1d35" style="width: 100.0%; height: 100.0%;"><b>Perdizes</b><br>Ranking: 20<br>Nota media: 5.42<br>Avaliacoes: 3081<br>Pontos turisticos: 1</div>`)[0];
+                popup_5b95687683dea5ae4acd7db0187c03bc.setContent(html_138aefa939900f8ac829b9a8ef0e1d35);
+            
+        
+
+        marker_7c544c3f95b7521fef85caf28baed940.bindPopup(popup_5b95687683dea5ae4acd7db0187c03bc)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_7c544c3f95b7521fef85caf28baed940.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7c544c3f95b7521fef85caf28baed940.setIcon(icon_a47168ea6bec6758bed5b15f6c0b01cf);
+            
+    
+            var marker_81891aac01371fe5cc75d6a1feea3966 = L.marker(
+                [-23.63, -46.67],
+                {
+}
+            ).addTo(map_2d91082c4512ee5d8d63f461e779e533);
+        
+    
+            var icon_3f87c4306f643724d4b04ccbc9308674 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_532bd6660b74564214e461eafa902065 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d861f1471033e13083a4cb3011258f36 = $(`<div id="html_d861f1471033e13083a4cb3011258f36" style="width: 100.0%; height: 100.0%;"><b>Campo Belo</b><br>Ranking: 21<br>Nota media: 5.17<br>Avaliacoes: 72<br>Pontos turisticos: 1</div>`)[0];
+                popup_532bd6660b74564214e461eafa902065.setContent(html_d861f1471033e13083a4cb3011258f36);
+            
+        
+
+        marker_81891aac01371fe5cc75d6a1feea3966.bindPopup(popup_532bd6660b74564214e461eafa902065)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_81891aac01371fe5cc75d6a1feea3966.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_81891aac01371fe5cc75d6a1feea3966.setIcon(icon_3f87c4306f643724d4b04ccbc9308674);
+            
+</script>
+</html>
